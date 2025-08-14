@@ -81,32 +81,44 @@ const categories: Category[] = [
 
 export default function PortfolioSection({ onShowSelect }: PortfolioSectionProps) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [scrollPosition, setScrollPosition] = useState<{[key: string]: number}>({});
 
   const handleCategoryClick = (categoryId: string) => {
-    setActiveCategory(categoryId);
-    setCurrentImageIndex(0);
-  };
-
-  const handleCloseCarousel = () => {
-    setActiveCategory(null);
-  };
-
-  const nextImage = () => {
-    const category = categories.find(c => c.id === activeCategory);
-    if (category) {
-      setCurrentImageIndex((prev) => (prev + 1) % category.images.length);
+    if (activeCategory === categoryId) {
+      setActiveCategory(null);
+    } else {
+      setActiveCategory(categoryId);
     }
   };
 
-  const prevImage = () => {
-    const category = categories.find(c => c.id === activeCategory);
-    if (category) {
-      setCurrentImageIndex((prev) => (prev - 1 + category.images.length) % category.images.length);
+  const handleScroll = (categoryId: string, direction: 'left' | 'right') => {
+    const category = categories.find(c => c.id === categoryId);
+    if (!category) return;
+    
+    const currentScroll = scrollPosition[categoryId] || 0;
+    const imageWidth = 300; // Width of each image + gap
+    const totalWidth = category.images.length * imageWidth;
+    
+    let newScroll;
+    if (direction === 'right') {
+      newScroll = currentScroll + imageWidth;
+      // Reset to beginning when reaching the end for infinite scroll
+      if (newScroll >= totalWidth) {
+        newScroll = 0;
+      }
+    } else {
+      newScroll = currentScroll - imageWidth;
+      // Go to end when scrolling past the beginning for infinite scroll
+      if (newScroll < 0) {
+        newScroll = totalWidth - imageWidth;
+      }
     }
+    
+    setScrollPosition(prev => ({
+      ...prev,
+      [categoryId]: newScroll
+    }));
   };
-
-  const activeImages = categories.find(c => c.id === activeCategory)?.images || [];
 
   return (
     <section className="py-16 bg-off-white">
@@ -126,107 +138,104 @@ export default function PortfolioSection({ onShowSelect }: PortfolioSectionProps
           {categories.map((category, index) => (
             <motion.div
               key={category.id}
-              className="relative h-64 rounded-lg overflow-hidden cursor-pointer group"
+              className="relative rounded-lg overflow-hidden"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              onClick={() => handleCategoryClick(category.id)}
               data-testid={`category-row-${category.id}`}
             >
-              {/* Background images */}
-              <div className="absolute inset-0 grid grid-cols-10 gap-0">
-                {category.images.slice(0, 10).map((image, imageIndex) => (
-                  <div key={imageIndex} className="relative overflow-hidden">
-                    <img
-                      src={image}
-                      alt={`${category.title} ${imageIndex + 1}`}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                ))}
+              {/* Category Header */}
+              <div 
+                className="relative h-64 cursor-pointer group"
+                onClick={() => handleCategoryClick(category.id)}
+              >
+                {/* Background images */}
+                <div className="absolute inset-0 grid grid-cols-10 gap-0">
+                  {category.images.slice(0, 10).map((image, imageIndex) => (
+                    <div key={imageIndex} className="relative overflow-hidden">
+                      <img
+                        src={image}
+                        alt={`${category.title} ${imageIndex + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+                
+                {/* Semi-transparent overlay */}
+                <div className="absolute inset-0 bg-black bg-opacity-60 group-hover:bg-opacity-50 transition-all duration-300" />
+                
+                {/* Category title */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <h4 className="text-white text-2xl md:text-3xl font-bold text-center px-4">
+                    {category.title}
+                  </h4>
+                </div>
               </div>
-              
-              {/* Semi-transparent overlay */}
-              <div className="absolute inset-0 bg-black bg-opacity-60 group-hover:bg-opacity-50 transition-all duration-300" />
-              
-              {/* Category title */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <h4 className="text-white text-2xl md:text-3xl font-bold text-center px-4">
-                  {category.title}
-                </h4>
-              </div>
+
+              {/* Expandable Carousel */}
+              <AnimatePresence>
+                {activeCategory === category.id && (
+                  <motion.div
+                    className="bg-white border-t border-gray-200"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="relative py-6 px-4">
+                      {/* Navigation buttons */}
+                      <button
+                        onClick={() => handleScroll(category.id, 'left')}
+                        className="absolute left-2 top-1/2 transform -translate-y-1/2 z-10 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition-all"
+                        data-testid="scroll-left"
+                      >
+                        <ChevronLeft size={24} />
+                      </button>
+                      
+                      <button
+                        onClick={() => handleScroll(category.id, 'right')}
+                        className="absolute right-2 top-1/2 transform -translate-y-1/2 z-10 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition-all"
+                        data-testid="scroll-right"
+                      >
+                        <ChevronRight size={24} />
+                      </button>
+
+                      {/* Scrollable image container */}
+                      <div className="overflow-hidden px-12">
+                        <motion.div
+                          className="flex space-x-4"
+                          animate={{ 
+                            transform: `translateX(-${scrollPosition[category.id] || 0}px)`
+                          }}
+                          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                        >
+                          {/* Create triple set for smooth infinite scrolling */}
+                          {[...category.images, ...category.images, ...category.images].map((image, imageIndex) => (
+                            <div
+                              key={`${category.id}-${imageIndex}`}
+                              className="flex-shrink-0 w-72 h-80 rounded-lg overflow-hidden shadow-lg"
+                            >
+                              <img
+                                src={image}
+                                alt={`${category.title} ${(imageIndex % category.images.length) + 1}`}
+                                className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                              />
+                            </div>
+                          ))}
+                        </motion.div>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* Carousel Modal */}
-      <AnimatePresence>
-        {activeCategory && (
-          <motion.div
-            className="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={handleCloseCarousel}
-          >
-            <div 
-              className="relative w-full h-full flex items-center justify-center"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Close button */}
-              <button
-                onClick={handleCloseCarousel}
-                className="absolute top-6 right-6 text-white hover:text-gray-300 z-10"
-                data-testid="close-carousel"
-              >
-                <X size={32} />
-              </button>
 
-              {/* Navigation buttons */}
-              <button
-                onClick={prevImage}
-                className="absolute left-6 text-white hover:text-gray-300 z-10"
-                data-testid="prev-image"
-              >
-                <ChevronLeft size={48} />
-              </button>
-              
-              <button
-                onClick={nextImage}
-                className="absolute right-6 text-white hover:text-gray-300 z-10"
-                data-testid="next-image"
-              >
-                <ChevronRight size={48} />
-              </button>
-
-              {/* Image carousel */}
-              <div className="flex items-center justify-center w-full h-full px-20">
-                <div className="relative max-w-4xl max-h-full">
-                  <motion.img
-                    key={currentImageIndex}
-                    src={activeImages[currentImageIndex]}
-                    alt={`${categories.find(c => c.id === activeCategory)?.title} ${currentImageIndex + 1}`}
-                    className="max-w-full max-h-full object-contain"
-                    initial={{ opacity: 0, x: 100 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </div>
-              </div>
-
-              {/* Image indicator */}
-              <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white">
-                <span className="text-sm">
-                  {currentImageIndex + 1} of {activeImages.length}
-                </span>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }
