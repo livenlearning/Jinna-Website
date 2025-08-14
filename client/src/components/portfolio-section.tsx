@@ -32,6 +32,19 @@ import kingsOfBbqAltImg from "@assets/kings of bbq_ALT_1755202461088.jpg";
 import kingsOfBbqImg from "@assets/kings of bbq_1755202461088.jpg";
 import jayLenoGarageImg from "@assets/jay leno_s garage_1755202461089.webp";
 
+// Character-Driven Documentary & Docu-Series images
+import theLittleCoupleImg from "@assets/the little couple_1755202533307.jpg";
+import axMenImg from "@assets/ax men_1755202533308.jpg";
+import beringSeaGoldImg from "@assets/bering sea gold_1755202533308.jpg";
+import appalachianOutlawsImg from "@assets/appalachian outlaws_1755202533308.jpg";
+import theBooniesImg from "@assets/the boonies_1755202533308.jpg";
+import bigFishTexasImg from "@assets/big fish texas_1755202533308.jpg";
+import sonsOfWinterImg from "@assets/sons of winter_1755202533308.jpg";
+import mississippiMenImg from "@assets/mississippi men_1755202533309.jpg";
+import billionDollarWreckImg from "@assets/billion dollar wreck_1755202533309.jpg";
+import swampPeopleImg from "@assets/swamp people_1755202533309.jpg";
+import serpentInvasionImg from "@assets/serpent invasion_1755202533309.jpg";
+
 interface PortfolioSectionProps {
   onShowSelect?: (show: any) => void;
 }
@@ -80,16 +93,17 @@ const categories: Category[] = [
     id: "documentary-series",
     title: "Character-Driven Documentary & Docu-Series",
     images: [
-      "https://images.unsplash.com/photo-1478720568477-b311d1dcb92f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1547036967-23d11aacaee0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+      theLittleCoupleImg,
+      axMenImg,
+      beringSeaGoldImg,
+      appalachianOutlawsImg,
+      theBooniesImg,
+      bigFishTexasImg,
+      sonsOfWinterImg,
+      mississippiMenImg,
+      billionDollarWreckImg,
+      swampPeopleImg,
+      serpentInvasionImg
     ]
   },
   {
