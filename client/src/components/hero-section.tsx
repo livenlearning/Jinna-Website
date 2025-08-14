@@ -73,10 +73,45 @@ export default function HeroSection() {
               <div className="w-20 h-1 bg-media-red rounded"></div>
             </div>
             
-            <div className="text-lg text-medium-gray leading-relaxed space-y-4" data-testid="profile-bio">
-              {profile.bio.split('\n\n').map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
+            <div className="text-medium-gray leading-relaxed space-y-6" data-testid="profile-bio">
+              {profile.bio.split('\n\n').map((section, index) => {
+                const lines = section.split('\n');
+                const isHeaderSection = lines[0] && lines[0].match(/^[A-Z\s&]+$/);
+                
+                if (isHeaderSection) {
+                  return (
+                    <div key={index} className="space-y-3">
+                      <h3 className="text-lg font-bold text-charcoal tracking-wide">
+                        {lines[0]}
+                      </h3>
+                      {lines.slice(1).map((line, lineIndex) => {
+                        if (line.startsWith('"') && line.endsWith('"')) {
+                          return (
+                            <p key={lineIndex} className="text-base italic text-media-red font-medium">
+                              {line}
+                            </p>
+                          );
+                        }
+                        return (
+                          <p key={lineIndex} className="text-base">
+                            {line}
+                          </p>
+                        );
+                      })}
+                    </div>
+                  );
+                }
+                
+                return (
+                  <div key={index} className="space-y-2">
+                    {lines.map((line, lineIndex) => (
+                      <p key={lineIndex} className="text-base">
+                        {line}
+                      </p>
+                    ))}
+                  </div>
+                );
+              })}
             </div>
             
             <div className="flex flex-wrap gap-3">
