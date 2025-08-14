@@ -7,6 +7,23 @@ import chicagoTonightImg from "@assets/chicago tonight_1755202221932.jpg";
 import americanGreedImg from "@assets/american greed_1755202221932.jpg";
 import clashRoyaleLeagueImg from "@assets/clash-royale-league_1755202221932.png";
 
+// Reality Dating & Relationship images
+import bipSeason7Img from "@assets/BIP SEASON 7_1755202339799.png";
+import bachelorette19Img from "@assets/bachelorette 19_1755202339800.png";
+import bachelor29Img from "@assets/bachelor 29_1755202339800.png";
+import bachelorette16ClaireImg from "@assets/bachelorette 16_Claire_1755202339800.png";
+import listenToYourHeartImg from "@assets/listen to your heart_1755202339800.jpg";
+import bachelor24Img from "@assets/bachelor 24_1755202339801.png";
+import bachelor26Img from "@assets/bachelor 26_1755202339801.png";
+import bachelorette21Img from "@assets/bachelorette 21_1755202339801.png";
+import bipSeason8Img from "@assets/BIP SEASON 8_1755202339801.png";
+import bachelorette20Img from "@assets/bachelorette 20_1755202339801.png";
+import bachelorette17Img from "@assets/bachelorette 17_1755202339801.png";
+import bachelor25Img from "@assets/bachelor 25_1755202339801.jpg";
+import bachelor27Img from "@assets/bachelor 27_1755202339802.jpg";
+import bachelorette16TayshiaImg from "@assets/Bachelorette 16_Tayshia_1755202339802.png";
+import myMomYourDadImg from "@assets/my mom your dad_1755202339802.jpg";
+
 interface PortfolioSectionProps {
   onShowSelect?: (show: any) => void;
 }
@@ -22,16 +39,21 @@ const categories: Category[] = [
     id: "reality-dating",
     title: "Reality Dating & Relationship",
     images: [
-      "https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1511593358241-7eea1f3c84e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1494790108755-2616c4f0ac57?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+      bipSeason7Img,
+      bachelorette19Img,
+      bachelor29Img,
+      bachelorette16ClaireImg,
+      listenToYourHeartImg,
+      bachelor24Img,
+      bachelor26Img,
+      bachelorette21Img,
+      bipSeason8Img,
+      bachelorette20Img,
+      bachelorette17Img,
+      bachelor25Img,
+      bachelor27Img,
+      bachelorette16TayshiaImg,
+      myMomYourDadImg
     ]
   },
   {
