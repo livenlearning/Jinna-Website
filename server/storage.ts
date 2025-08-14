@@ -26,7 +26,7 @@ export class MemStorage implements IStorage {
       name: "Sarah Mitchell",
       title: "TV & News Professional",
       bio: "With over 15 years of experience in television and news broadcasting, I've dedicated my career to telling the stories that matter most. From breaking news coverage to in-depth investigative pieces, I bring authenticity and professionalism to every project.\n\nMy journey has taken me from local affiliate stations to major network productions, where I've served as an anchor, field reporter, and production coordinator. I thrive in fast-paced environments and excel at connecting with audiences through compelling storytelling.\n\nWhether it's live breaking news, documentary features, or studio productions, I bring the same level of dedication and expertise that has earned me recognition throughout my career in broadcast journalism.",
-      profileImageUrl: "https://images.unsplash.com/photo-1494790108755-2616b612b647?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=600",
+      profileImageUrl: "/src/assets/images/profile-headshot.jpg",
       skills: ["News Anchor", "Field Reporter", "Producer", "Investigative Journalist"]
     };
 

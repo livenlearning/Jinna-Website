@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { type Profile } from "@shared/schema";
+import profileHeadshot from "@/assets/images/profile-headshot.jpg";
 
 export default function HeroSection() {
   const { data: profile, isLoading } = useQuery<Profile>({
@@ -52,7 +53,7 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <img 
-              src={profile.profileImageUrl}
+              src={profileHeadshot}
               alt={`${profile.name} - Professional TV News Anchor`}
               className="w-full h-auto rounded-2xl shadow-2xl"
               data-testid="profile-image"
