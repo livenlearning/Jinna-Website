@@ -30,16 +30,19 @@ export class MemStorage implements IStorage {
       skills: ["Creative Storyteller", "Production Manager", "Team Leader", "Media Producer"]
     };
 
-    // Initialize networks
+    // Initialize networks with real company logos
     const networkData = [
-      { name: "CNN", logoUrl: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=128&h=80", order: "1" },
-      { name: "BBC", logoUrl: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=128&h=80", order: "2" },
-      { name: "NBC", logoUrl: "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?ixlib=rb-4.0.3&auto=format&fit=crop&w=128&h=80", order: "3" },
-      { name: "ABC", logoUrl: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=128&h=80", order: "4" },
-      { name: "CBS", logoUrl: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=128&h=80", order: "5" },
-      { name: "Fox News", logoUrl: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?ixlib=rb-4.0.3&auto=format&fit=crop&w=128&h=80", order: "6" },
-      { name: "MSNBC", logoUrl: "https://images.unsplash.com/photo-1620321023374-d1a68fbc720d?ixlib=rb-4.0.3&auto=format&fit=crop&w=128&h=80", order: "7" },
-      { name: "ESPN", logoUrl: "https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=128&h=80", order: "8" }
+      { name: "Warner Bros", logoUrl: "https://images.seeklogo.com/logo-png/15/1/warner-bros-logo-png_seeklogo-151467.png", order: "1" },
+      { name: "ABC", logoUrl: "https://images.seeklogo.com/logo-png/49/1/abc-network-logo-png_seeklogo-498358.png", order: "2" },
+      { name: "Netflix", logoUrl: "https://pngimg.com/uploads/netflix/netflix_PNG16.png", order: "3" },
+      { name: "Hulu", logoUrl: "https://cdn.freebiesupply.com/images/large/2x/hulu-logo-transparent.png", order: "4" },
+      { name: "HBO Max", logoUrl: "https://images.seeklogo.com/logo-png/39/1/hbo-max-logo-png_seeklogo-392240.png", order: "5" },
+      { name: "Discovery", logoUrl: "https://images.seeklogo.com/logo-png/28/1/discovery-channel-logo-png_seeklogo-283135.png", order: "6" },
+      { name: "CNBC", logoUrl: "https://images.seeklogo.com/logo-png/57/1/cnbc-logo-png_seeklogo-571412.png", order: "7" },
+      { name: "Supercell", logoUrl: "https://images.seeklogo.com/logo-png/26/1/supercell-logo-png_seeklogo-260820.png", order: "8" },
+      { name: "History", logoUrl: "https://images.seeklogo.com/logo-png/28/1/history-channel-logo-png_seeklogo-283135.png", order: "9" },
+      { name: "A&E", logoUrl: "https://images.seeklogo.com/logo-png/21/1/ae-network-logo-png_seeklogo-219139.png", order: "10" },
+      { name: "National Geographic", logoUrl: "https://images.seeklogo.com/logo-png/97/1/national-geographic-logo-png_seeklogo-97288.png", order: "11" }
     ];
 
     networkData.forEach(network => {
