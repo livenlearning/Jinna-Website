@@ -24,6 +24,14 @@ import bachelor27Img from "@assets/bachelor 27_1755202339802.jpg";
 import bachelorette16TayshiaImg from "@assets/Bachelorette 16_Tayshia_1755202339802.png";
 import myMomYourDadImg from "@assets/my mom your dad_1755202339802.jpg";
 
+// Competition, Lifestyle & Makeover images
+import instantDreamHomeImg from "@assets/instant dream home_1755202461087.jpg";
+import streetOutlawsImg from "@assets/street outlaws_1755202461088.jpg";
+import candifiedImg from "@assets/candified_1755202461088.jpg";
+import kingsOfBbqAltImg from "@assets/kings of bbq_ALT_1755202461088.jpg";
+import kingsOfBbqImg from "@assets/kings of bbq_1755202461088.jpg";
+import jayLenoGarageImg from "@assets/jay leno_s garage_1755202461089.webp";
+
 interface PortfolioSectionProps {
   onShowSelect?: (show: any) => void;
 }
@@ -60,16 +68,12 @@ const categories: Category[] = [
     id: "competition-lifestyle",
     title: "Competition, Lifestyle & Makeover",
     images: [
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1562157873-818bc0726f68?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+      instantDreamHomeImg,
+      streetOutlawsImg,
+      candifiedImg,
+      kingsOfBbqAltImg,
+      kingsOfBbqImg,
+      jayLenoGarageImg
     ]
   },
   {
