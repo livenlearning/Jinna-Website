@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import myStrangeAddictionImg from "@assets/my strange addiction_1755202221931.jpg";
+import ghostHuntersImg from "@assets/ghost hunters_1755202221931.jpg";
+import chicagoTonightImg from "@assets/chicago tonight_1755202221932.jpg";
+import americanGreedImg from "@assets/american greed_1755202221932.jpg";
+import clashRoyaleLeagueImg from "@assets/clash-royale-league_1755202221932.png";
 
 interface PortfolioSectionProps {
   onShowSelect?: (show: any) => void;
@@ -65,16 +70,11 @@ const categories: Category[] = [
     id: "true-crime",
     title: "True Crime, Investigative & Specialty Projects",
     images: [
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1589994965851-a8f479c573a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1553729459-efe14ef6055d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1520637836862-4d197d17c98a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1553921355-6acf6fa3c4ee?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1591845919361-6c8c47c6b1b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1505664194779-8beaceb93744?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1486312338219-ce68e2c6b981?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1551836022-deb4988cc6c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+      myStrangeAddictionImg,
+      ghostHuntersImg,
+      chicagoTonightImg,
+      americanGreedImg,
+      clashRoyaleLeagueImg
     ]
   }
 ];
