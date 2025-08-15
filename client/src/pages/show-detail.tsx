@@ -9,7 +9,7 @@ export default function ShowDetail() {
   const showId = params.id;
 
   const handleBack = () => {
-    setLocation("/");
+    setLocation("/?tab=portfolio");
   };
 
   return (
