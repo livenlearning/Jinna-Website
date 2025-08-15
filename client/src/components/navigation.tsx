@@ -14,12 +14,7 @@ export default function Navigation({ activeTab, onTabChange }: NavigationProps) 
   return (
     <nav className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex-shrink-0">
-            <h1 className="text-xl font-bold text-charcoal">Jinna Moyer</h1>
-            <p className="text-sm text-medium-gray">TV & Media Professional</p>
-          </div>
-          
+        <div className="flex justify-center items-center h-16">
           <div className="flex space-x-8">
             {tabs.map((tab) => (
               <button
