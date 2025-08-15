@@ -151,21 +151,22 @@ function PortfolioRow({ category }: PortfolioRowProps) {
   };
 
   return (
-    <div className="w-full bg-white border-b border-gray-100">
+    <div className="w-full bg-white border-b border-gray-100 hover:bg-gray-100 transition-colors duration-200 group">
       <div className="flex">
         {/* Left side - Icon only */}
-        <div className="w-24 flex-shrink-0 bg-gray-50 flex items-center justify-center">
+        <div className="w-24 flex-shrink-0 bg-gray-50 group-hover:bg-gray-200 flex items-center justify-center transition-colors duration-200">
           <div className="text-center p-4">
             <IconComponent size={32} className="mx-auto text-charcoal" />
           </div>
         </div>
         
         {/* Right side - Scrollable images */}
-        <div className="flex-1 relative">
+        <div className="flex-1 relative group-hover:bg-gray-100 transition-colors duration-200">
           <div 
             ref={scrollContainerRef}
-            className="flex gap-4 p-6 overflow-x-auto scrollbar-hide"
+            className="flex gap-4 p-6 overflow-x-auto scrollbar-hide cursor-pointer"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            onClick={() => scroll('right')}
           >
             {category.images.map((image, index) => (
               <div key={index} className="flex-shrink-0">
