@@ -13,15 +13,15 @@ export default function HeroSection() {
       <section className="bg-gradient-to-br from-off-white to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            {/* Sticky name, title and image */}
-            <div className="sticky top-8 pt-16">
+            {/* Sticky name, title and image - only sticky on large screens */}
+            <div className="lg:sticky lg:top-8 pt-16">
               <div className="text-center lg:text-left mb-8">
                 <div className="h-12 bg-gray-200 rounded animate-pulse mb-2" />
                 <div className="h-4 bg-gray-200 rounded animate-pulse w-32 mx-auto lg:mx-0" />
               </div>
               <div className="w-full max-w-md mx-auto lg:mx-0 h-96 bg-gray-200 rounded-2xl animate-pulse" />
             </div>
-            <div className="py-16 space-y-6">
+            <div className="py-16 lg:py-16 space-y-6">
               <div className="space-y-4">
                 <div className="h-4 bg-gray-200 rounded animate-pulse" />
                 <div className="h-4 bg-gray-200 rounded animate-pulse w-3/4" />
@@ -50,9 +50,9 @@ export default function HeroSection() {
     <section className="bg-gradient-to-br from-off-white to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          {/* Sticky name, title and image */}
+          {/* Sticky name, title and image - only sticky on large screens */}
           <motion.div 
-            className="sticky top-8 pt-16"
+            className="lg:sticky lg:top-8 pt-16"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -73,7 +73,7 @@ export default function HeroSection() {
           
           {/* Scrollable content */}
           <motion.div 
-            className="py-16 space-y-6"
+            className="py-16 lg:py-16 space-y-6"
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
