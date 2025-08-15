@@ -153,11 +153,10 @@ function PortfolioRow({ category }: PortfolioRowProps) {
   return (
     <div className="w-full bg-white border-b border-gray-100">
       <div className="flex">
-        {/* Left side - Icon and category box */}
-        <div className={`w-80 flex-shrink-0 ${category.bgColor} flex items-center justify-center`}>
-          <div className="text-center text-white p-8">
-            <IconComponent size={48} className="mx-auto mb-4" />
-            <h3 className="text-lg font-bold leading-tight">{category.title}</h3>
+        {/* Left side - Icon only */}
+        <div className="w-80 flex-shrink-0 bg-gray-50 flex items-center justify-center">
+          <div className="text-center p-8">
+            <IconComponent size={48} className="mx-auto text-charcoal" />
           </div>
         </div>
         
