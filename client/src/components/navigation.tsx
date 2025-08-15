@@ -8,8 +8,7 @@ interface NavigationProps {
 export default function Navigation({ activeTab, onTabChange }: NavigationProps) {
   const tabs = [
     { id: "home", label: "Home" },
-    { id: "reel", label: "My Reel" },
-    { id: "about", label: "About Me" }
+    { id: "portfolio", label: "Portfolio" }
   ];
 
   return (

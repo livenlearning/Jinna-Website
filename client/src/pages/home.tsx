@@ -1,36 +1,45 @@
 import { useState } from "react";
+import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
 import NetworksSection from "@/components/networks-section";
-import PortfolioSection from "@/components/new-portfolio-section";
-// import ContactSection from "@/components/contact-section";
-import PortfolioModal from "@/components/portfolio-modal";
-import { type Show } from "@shared/schema";
+import PortfolioGrid from "@/components/portfolio-grid";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Home() {
-  const [selectedShow, setSelectedShow] = useState<Show | null>(null);
-
-  const handleShowSelect = (show: Show) => {
-    setSelectedShow(show);
-  };
-
-  const handleCloseModal = () => {
-    setSelectedShow(null);
-  };
+  const [activeTab, setActiveTab] = useState("home");
 
   return (
     <div className="min-h-screen bg-white">
+      <Navigation activeTab={activeTab} onTabChange={setActiveTab} />
+      
       <main>
-        <HeroSection />
-        <PortfolioSection />
-        <NetworksSection />
-        {/* <ContactSection /> */}
-      </main>
+        <AnimatePresence mode="wait">
+          {activeTab === "home" && (
+            <motion.div
+              key="home"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+            >
+              <HeroSection />
+              <NetworksSection />
+            </motion.div>
+          )}
 
-      <PortfolioModal 
-        show={selectedShow} 
-        isOpen={!!selectedShow} 
-        onClose={handleCloseModal} 
-      />
+          {activeTab === "portfolio" && (
+            <motion.div
+              key="portfolio"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+            >
+              <PortfolioGrid />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
     </div>
   );
 }
