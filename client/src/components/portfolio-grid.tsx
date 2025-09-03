@@ -60,6 +60,11 @@ const imageMap: Record<string, string> = {
   "clash-royale-league": clashRoyaleLeagueImg,
 };
 
+// Custom image positioning for specific shows
+const imagePositioning: Record<string, string> = {
+  "The Little Couple": "80px center", // Move 80px to the right
+};
+
 interface PortfolioItemProps {
   show: Show;
   index: number;
@@ -75,6 +80,10 @@ function PortfolioItem({ show, index, onShowClick }: PortfolioItemProps) {
 
   // Get image from imageMap using thumbnail name
   const imageUrl = imageMap[show.thumbnail] || swampPeopleImg; // fallback image
+  
+  // Get custom positioning if it exists
+  const customPosition = imagePositioning[show.thumbnail];
+  const imageStyle = customPosition ? { objectPosition: customPosition } : {};
 
   return (
     <motion.div
@@ -91,6 +100,7 @@ function PortfolioItem({ show, index, onShowClick }: PortfolioItemProps) {
         src={imageUrl}
         alt={show.thumbnail}
         className="w-full h-full object-cover"
+        style={imageStyle}
       />
       
       {/* Hover overlay */}
