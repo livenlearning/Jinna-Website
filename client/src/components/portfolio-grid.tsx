@@ -62,7 +62,7 @@ const imageMap: Record<string, string> = {
 
 // Custom image positioning for specific shows
 const imagePositioning: Record<string, string> = {
-  "The Little Couple": "10px center", // Move 10px to the right
+  "The Little Couple": "6px center", // Move 6px to the right
 };
 
 interface PortfolioItemProps {
