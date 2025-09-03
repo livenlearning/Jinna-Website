@@ -90,7 +90,15 @@ export default function HeroSection() {
                         {lines[0]}
                       </h3>
                       {lines.slice(1).map((line, lineIndex) => {
-                        if (line.startsWith('"') && (line.endsWith('"') || line.includes('" —') || line.includes('" -') || line.includes('\\" —') || line.includes('\\" -'))) {
+                        // Check for quotes with any combination of straight and curly quotes
+                        const startsWithQuote = line.startsWith('"') || line.startsWith('"');
+                        const hasQuoteAttribution = line.includes('" —') || line.includes('" -') || 
+                                                   line.includes('\\" —') || line.includes('\\" -') ||
+                                                   line.includes('" —') || line.includes('" -') ||
+                                                   line.endsWith('"') || line.endsWith('"');
+                        const isQuote = startsWithQuote && hasQuoteAttribution;
+                        
+                        if (isQuote) {
                           return (
                             <p key={lineIndex} className="text-base italic text-media-red font-medium">
                               {line}
