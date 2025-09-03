@@ -76,6 +76,19 @@ function PortfolioItem({ show, index, onShowClick }: PortfolioItemProps) {
   // Get image from imageMap using thumbnail name
   const imageUrl = imageMap[show.thumbnail] || swampPeopleImg; // fallback image
 
+  // Get image positioning adjustments for specific shows
+  const getImageTransform = (thumbnail: string) => {
+    const adjustments: Record<string, string> = {
+      "Listen to your heart": "translateY(-80px)",
+      "My mom your dad": "translateY(80px)",
+      "Ax men": "translateY(150px)",
+      "Bering Sea Gold": "translateY(40px)",
+      "The Little Couple": "translateX(80px)",
+      "Ghost hunters": "translateY(50px)"
+    };
+    return adjustments[thumbnail] || undefined;
+  };
+
   return (
     <motion.div
       className="relative aspect-square cursor-pointer overflow-hidden bg-gray-100 rounded-lg shadow-lg hover:shadow-xl transition-shadow"
@@ -91,6 +104,9 @@ function PortfolioItem({ show, index, onShowClick }: PortfolioItemProps) {
         src={imageUrl}
         alt={show.thumbnail}
         className="w-full h-full object-cover"
+        style={{
+          transform: getImageTransform(show.thumbnail)
+        }}
       />
       
       {/* Hover overlay */}
