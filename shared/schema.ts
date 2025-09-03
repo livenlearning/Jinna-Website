@@ -12,14 +12,10 @@ export const networks = pgTable("networks", {
 
 export const shows = pgTable("shows", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  title: text("title").notNull(),
-  role: text("role").notNull(),
-  coverUrl: text("cover_url").notNull(),
-  description: text("description").notNull(),
-  responsibilities: json("responsibilities").$type<string[]>().notNull(),
-  mainImage: text("main_image").notNull(),
-  galleryImages: json("gallery_images").$type<string[]>().notNull(),
-  tags: json("tags").$type<string[]>().notNull(),
+  thumbnail: text("thumbnail").notNull(),
+  hoverText: text("hover_text").notNull(),
+  videoLink: text("video_link").notNull(),
+  showInfo: text("show_info").notNull(),
   order: text("order"),
 });
 

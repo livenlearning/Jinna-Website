@@ -1,13 +1,11 @@
 import { Router, Route, Switch } from "wouter";
 import Home from "./pages/home";
-import ShowDetail from "./pages/show-detail";
 
 export default function App() {
   return (
     <Router>
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/show/:id" component={ShowDetail} />
         <Route>
           <div className="min-h-screen bg-white flex items-center justify-center">
             <div className="text-center">
