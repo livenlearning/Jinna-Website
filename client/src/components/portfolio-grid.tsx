@@ -66,7 +66,6 @@ const imagePositioning: Record<string, string> = {
   "Ghost hunters": "center top", // Top edge of image aligns with top edge of tile
   "Ax men": "center top", // Top edge of image aligns with top edge of tile
   "My mom your dad": "center top", // Top edge of image aligns with top edge of tile
-  "Billion dollar wreck": "left center", // Left edge of image aligns with left edge of tile
 };
 
 interface PortfolioItemProps {
