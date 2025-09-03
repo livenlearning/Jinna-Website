@@ -95,6 +95,7 @@ export default function HeroSection() {
                         const hasQuoteAttribution = line.includes('" —') || line.includes('" -') || 
                                                    line.includes('\\" —') || line.includes('\\" -') ||
                                                    line.includes('" —') || line.includes('" -') ||
+                                                   line.includes('." —') || line.includes('." -') ||
                                                    line.endsWith('"') || line.endsWith('"');
                         const isQuote = startsWithQuote && hasQuoteAttribution;
                         
