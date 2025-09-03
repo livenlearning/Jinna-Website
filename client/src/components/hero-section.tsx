@@ -99,9 +99,19 @@ export default function HeroSection() {
                                                    line.endsWith('"') || line.endsWith('"');
                         const isQuote = startsWithQuote && hasQuoteAttribution;
                         
-                        if (isQuote) {
+                        // Only apply red italics to Brené Brown quote
+                        if (isQuote && line.includes('Brené Brown')) {
                           return (
                             <p key={lineIndex} className="text-base italic text-media-red font-medium">
+                              {line}
+                            </p>
+                          );
+                        }
+                        
+                        // Other quotes remain regular text
+                        if (isQuote) {
+                          return (
+                            <p key={lineIndex} className="text-base">
                               {line}
                             </p>
                           );
