@@ -54,7 +54,7 @@ export default function NetworksSection() {
           </div>
           <div className="flex overflow-x-auto space-x-8 pb-4">
             {[...Array(8)].map((_, i) => (
-              <div key={i} className="flex-shrink-0 w-32 h-20 bg-gray-200 rounded-lg animate-pulse" />
+              <div key={i} className="flex-shrink-0 w-32 h-20 bg-white border border-gray-200 rounded-lg animate-pulse" />
             ))}
           </div>
         </div>
@@ -101,7 +101,7 @@ export default function NetworksSection() {
             {networks.map((network, index) => (
               <motion.div
                 key={network.id}
-                className="flex-shrink-0 w-32 h-20 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-gray-200 transition-colors"
+                className="flex-shrink-0 w-32 h-20 bg-white rounded-lg flex items-center justify-center hover:bg-gray-50 transition-colors border border-gray-200 shadow-sm"
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
