@@ -103,7 +103,7 @@ export default function VideoModal({ show, onClose }: VideoModalProps) {
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-center justify-between p-6 border-b border-gray-200">
+          <div className="flex items-center justify-between p-6 border-b border-gray-200 bg-gray-100">
             <h2 className="text-2xl font-bold text-charcoal whitespace-pre-line">
               {show.hoverText}
             </h2>
