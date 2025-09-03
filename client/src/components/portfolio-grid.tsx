@@ -63,6 +63,7 @@ const imageMap: Record<string, string> = {
 // Custom image positioning for specific shows
 const imagePositioning: Record<string, string> = {
   "The Little Couple": "left center", // Left edge of image aligns with left edge of tile
+  "Ghost hunters": "center top", // Top edge of image aligns with top edge of tile
 };
 
 interface PortfolioItemProps {
