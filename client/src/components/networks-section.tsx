@@ -13,7 +13,6 @@ export default function NetworksSection() {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
-  const [isScrolling, setIsScrolling] = useState(false);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     setIsDragging(true);
@@ -37,46 +36,13 @@ export default function NetworksSection() {
     setIsDragging(false);
   };
 
-  // Infinite scroll logic
   useEffect(() => {
     const element = scrollRef.current;
-    if (!element || !networks) return;
+    if (!element) return;
 
-    const handleScroll = () => {
-      if (isDragging || isScrolling) return;
-      
-      const scrollWidth = element.scrollWidth;
-      const clientWidth = element.clientWidth;
-      const scrollLeft = element.scrollLeft;
-      
-      // Each logo is ~160px (128px + 32px margin), so halfway point is scrollWidth / 4
-      const halfwayPoint = scrollWidth / 4;
-      
-      if (scrollLeft >= halfwayPoint * 2 - clientWidth) {
-        // Near end, reset to beginning
-        setIsScrolling(true);
-        element.scrollTo({ left: halfwayPoint, behavior: 'auto' });
-        setTimeout(() => setIsScrolling(false), 50);
-      } else if (scrollLeft <= 0) {
-        // At beginning, jump to middle
-        setIsScrolling(true);
-        element.scrollTo({ left: halfwayPoint, behavior: 'auto' });
-        setTimeout(() => setIsScrolling(false), 50);
-      }
-    };
-
-    element.addEventListener('scroll', handleScroll);
     element.addEventListener('mouseleave', handleMouseLeave);
-    
-    // Start at middle position for seamless infinite scroll
-    const halfwayPoint = element.scrollWidth / 4;
-    element.scrollTo({ left: halfwayPoint, behavior: 'auto' });
-    
-    return () => {
-      element.removeEventListener('scroll', handleScroll);
-      element.removeEventListener('mouseleave', handleMouseLeave);
-    };
-  }, [networks, isDragging, isScrolling]);
+    return () => element.removeEventListener('mouseleave', handleMouseLeave);
+  }, []);
 
   if (isLoading) {
     return (
@@ -132,27 +98,23 @@ export default function NetworksSection() {
             onMouseUp={handleMouseUp}
             data-testid="networks-scroll"
           >
-            {/* Render networks 3 times for seamless infinite scroll */}
-            {[...networks, ...networks, ...networks].map((network, index) => {
-              const originalIndex = index % networks.length;
-              return (
-                <motion.div
-                  key={`${network.id}-${Math.floor(index / networks.length)}`}
-                  className="flex-shrink-0 w-32 h-20 bg-white rounded-lg flex items-center justify-center hover:bg-gray-50 transition-colors shadow-sm"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: originalIndex * 0.1 }}
-                  data-testid={`network-${network.name.toLowerCase().replace(/\s+/g, '-')}-${Math.floor(index / networks.length)}`}
-                >
-                  <img 
-                    src={network.logoUrl} 
-                    alt={`${network.name} Logo`} 
-                    className="max-w-full max-h-full object-contain"
-                  />
-                </motion.div>
-              );
-            })}
+            {networks.map((network, index) => (
+              <motion.div
+                key={network.id}
+                className="flex-shrink-0 w-32 h-20 bg-white rounded-lg flex items-center justify-center hover:bg-gray-50 transition-colors shadow-sm"
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.1 }}
+                data-testid={`network-${network.name.toLowerCase().replace(/\s+/g, '-')}`}
+              >
+                <img 
+                  src={network.logoUrl} 
+                  alt={`${network.name} Logo`} 
+                  className="max-w-full max-h-full object-contain"
+                />
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>
