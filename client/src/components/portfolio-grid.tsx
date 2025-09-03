@@ -101,7 +101,7 @@ function PortfolioItem({ show, index, onShowClick }: PortfolioItemProps) {
         transition={{ duration: 0.3 }}
       >
         <div className="text-center text-white px-4">
-          <div className="text-sm font-medium whitespace-pre-line">
+          <div className="text-lg font-medium whitespace-pre-line">
             {show.hoverText}
           </div>
         </div>
