@@ -90,7 +90,7 @@ export default function HeroSection() {
                         {lines[0]}
                       </h3>
                       {lines.slice(1).map((line, lineIndex) => {
-                        if (line.startsWith('"') && line.endsWith('"')) {
+                        if (line.startsWith('"') && (line.endsWith('"') || line.includes('" —') || line.includes('" -'))) {
                           return (
                             <p key={lineIndex} className="text-base italic text-media-red font-medium">
                               {line}
