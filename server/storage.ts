@@ -37,12 +37,12 @@ export class MemStorage implements IStorage {
       { name: "Netflix", logoUrl: "https://pngimg.com/uploads/netflix/netflix_PNG16.png", order: "3" },
       { name: "Hulu", logoUrl: "https://cdn.freebiesupply.com/images/large/2x/hulu-logo-transparent.png", order: "4" },
       { name: "HBO Max", logoUrl: "https://images.seeklogo.com/logo-png/39/1/hbo-max-logo-png_seeklogo-392240.png", order: "5" },
-      { name: "Discovery", logoUrl: "/src/assets/discovery-channel-logo_1756928532024.png", order: "6" },
-      { name: "CNBC", logoUrl: "/src/assets/cnbc-logo_1756928532023.png", order: "7" },
+      { name: "Discovery", logoUrl: "/discovery-logo.png", order: "6" },
+      { name: "CNBC", logoUrl: "/cnbc-logo.png", order: "7" },
       { name: "Supercell", logoUrl: "https://images.seeklogo.com/logo-png/26/1/supercell-logo-png_seeklogo-260820.png", order: "8" },
       { name: "History", logoUrl: "https://images.seeklogo.com/logo-png/28/1/history-channel-logo-png_seeklogo-283135.png", order: "9" },
       { name: "A&E", logoUrl: "https://images.seeklogo.com/logo-png/21/1/ae-network-logo-png_seeklogo-219139.png", order: "10" },
-      { name: "National Geographic", logoUrl: "/src/assets/national-geographic-channel-logo_1756928532022.png", order: "11" }
+      { name: "National Geographic", logoUrl: "/national-geographic-logo.png", order: "11" }
     ];
 
     networkData.forEach(network => {
