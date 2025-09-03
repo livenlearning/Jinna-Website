@@ -23,6 +23,43 @@ function getYouTubeEmbedUrl(url: string): string {
   return url;
 }
 
+// Format show info with bold labels before colons
+function formatShowInfo(showInfo: string): JSX.Element[] {
+  const lines = showInfo.split('\n');
+  
+  return lines.map((line, index) => {
+    // First line is the show name - keep it regular
+    if (index === 0) {
+      return (
+        <div key={index} className="font-semibold text-charcoal">
+          {line}
+        </div>
+      );
+    }
+    
+    // For other lines, bold text before colon
+    const colonIndex = line.indexOf(':');
+    if (colonIndex > -1) {
+      const beforeColon = line.substring(0, colonIndex);
+      const afterColon = line.substring(colonIndex);
+      
+      return (
+        <div key={index}>
+          <span className="font-bold">{beforeColon}</span>
+          <span>{afterColon}</span>
+        </div>
+      );
+    }
+    
+    // If no colon, return line as is
+    return (
+      <div key={index}>
+        {line}
+      </div>
+    );
+  });
+}
+
 export default function VideoModal({ show, onClose }: VideoModalProps) {
   // Close modal on Escape key
   useEffect(() => {
@@ -115,8 +152,8 @@ export default function VideoModal({ show, onClose }: VideoModalProps) {
             <div className="lg:col-span-1">
               <div className="bg-gray-50 rounded-lg p-4">
                 <h3 className="text-lg font-semibold text-charcoal mb-4">Show Details</h3>
-                <div className="text-sm text-gray-700 whitespace-pre-line leading-relaxed">
-                  {show.showInfo}
+                <div className="text-sm text-gray-700 leading-relaxed space-y-1">
+                  {formatShowInfo(show.showInfo)}
                 </div>
               </div>
             </div>
