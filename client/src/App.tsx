@@ -7,10 +7,10 @@ export default function App() {
       <Switch>
         <Route path="/" component={Home} />
         <Route>
-          <div className="min-h-screen bg-white flex items-center justify-center">
+          <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#29304A' }}>
             <div className="text-center">
-              <h1 className="text-4xl font-bold text-charcoal mb-4">404 - Page Not Found</h1>
-              <p className="text-lg text-medium-gray">The page you're looking for doesn't exist.</p>
+              <h1 className="text-4xl font-bold text-white mb-4">404 - Page Not Found</h1>
+              <p className="text-lg text-white">The page you're looking for doesn't exist.</p>
             </div>
           </div>
         </Route>
