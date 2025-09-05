@@ -11,14 +11,18 @@ export default function HeroSection() {
   if (isLoading) {
     return (
       <section style={{ backgroundColor: '#29304A' }}>
+        {/* Sticky Hero Header */}
+        <div className="sticky top-16 z-40 py-8" style={{ backgroundColor: '#29304A' }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="h-12 bg-gray-200 rounded animate-pulse mb-2 mx-auto w-80" />
+            <div className="h-6 bg-gray-200 rounded animate-pulse w-32 mx-auto" />
+          </div>
+        </div>
+        
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            {/* Sticky name, title and image - only sticky on large screens */}
-            <div className="lg:sticky lg:top-8 pt-16">
-              <div className="text-center lg:text-left mb-8">
-                <div className="h-12 bg-gray-200 rounded animate-pulse mb-2" />
-                <div className="h-4 bg-gray-200 rounded animate-pulse w-32 mx-auto lg:mx-0" />
-              </div>
+            {/* Photo */}
+            <div className="pt-16">
               <div className="w-full max-w-md mx-auto lg:mx-0 h-96 bg-gray-200 rounded-2xl animate-pulse" />
             </div>
             <div className="py-16 lg:py-16 space-y-6">
@@ -37,9 +41,18 @@ export default function HeroSection() {
   if (!profile) {
     return (
       <section style={{ backgroundColor: '#29304A' }}>
+        {/* Sticky Hero Header */}
+        <div className="sticky top-16 z-40 py-8" style={{ backgroundColor: '#29304A' }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 className="text-4xl lg:text-6xl font-bold text-white leading-tight mb-2">
+              JINNA YUN MOYER
+            </h1>
+            <p className="text-xl text-white">PRODUCER</p>
+          </div>
+        </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center py-24">
-            <p className="text-lg text-medium-gray">Profile information is currently unavailable.</p>
+            <p className="text-lg text-white">Profile information is currently unavailable.</p>
           </div>
         </div>
       </section>
@@ -48,21 +61,37 @@ export default function HeroSection() {
 
   return (
     <section style={{ backgroundColor: '#29304A' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          {/* Sticky name, title and image - only sticky on large screens */}
-          <motion.div 
-            className="lg:sticky lg:top-8 pt-16"
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
+      {/* Sticky Hero Header */}
+      <div className="sticky top-16 z-40 py-8" style={{ backgroundColor: '#29304A' }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.h1 
+            className="text-4xl lg:text-6xl font-bold text-white leading-tight mb-2"
+            initial={{ opacity: 0, y: -30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            JINNA YUN MOYER
+          </motion.h1>
+          <motion.p 
+            className="text-xl text-white"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="text-center lg:text-left mb-8">
-              <h1 className="text-4xl lg:text-5xl font-bold text-charcoal leading-tight mb-2">
-                {profile.name}
-              </h1>
-              <p className="text-xl text-medium-gray">Producer</p>
-            </div>
+            PRODUCER
+          </motion.p>
+        </div>
+      </div>
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+          {/* Photo - no longer sticky */}
+          <motion.div 
+            className="pt-16"
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
             <img 
               src={profileHeadshot}
               alt={`${profile.name} - Professional TV Producer`}
@@ -78,7 +107,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >            
-            <div className="text-medium-gray leading-relaxed space-y-6" data-testid="profile-bio">
+            <div className="text-white leading-relaxed space-y-6" data-testid="profile-bio">
               {profile.bio.split('\n\n').map((section, index) => {
                 const lines = section.split('\n');
                 const isHeaderSection = lines[0] && lines[0].match(/^[A-Z\s&]+$/);
@@ -86,7 +115,7 @@ export default function HeroSection() {
                 if (isHeaderSection) {
                   return (
                     <div key={index} className="space-y-3">
-                      <h3 className="text-lg font-bold text-charcoal tracking-wide">
+                      <h3 className="text-lg font-bold text-white tracking-wide">
                         {lines[0]}
                       </h3>
                       {lines.slice(1).map((line, lineIndex) => {
@@ -111,13 +140,13 @@ export default function HeroSection() {
                         // Other quotes remain regular text
                         if (isQuote) {
                           return (
-                            <p key={lineIndex} className="text-base">
+                            <p key={lineIndex} className="text-base text-white">
                               {line}
                             </p>
                           );
                         }
                         return (
-                          <p key={lineIndex} className="text-base">
+                          <p key={lineIndex} className="text-base text-white">
                             {line}
                           </p>
                         );
@@ -131,7 +160,7 @@ export default function HeroSection() {
                 return (
                   <div key={index} className="space-y-2">
                     {lines.map((line, lineIndex) => (
-                      <p key={lineIndex} className="text-base">
+                      <p key={lineIndex} className="text-base text-white">
                         {line}
                       </p>
                     ))}
