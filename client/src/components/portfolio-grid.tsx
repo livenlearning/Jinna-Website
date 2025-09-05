@@ -4,32 +4,32 @@ import { useQuery } from "@tanstack/react-query";
 import { Show } from "@shared/schema";
 import VideoModal from "./video-modal";
 
-// Import all show images
-import bachelor29Img from "@assets/bachelor 29_1755202339800.png";
-import bachelorette21Img from "@assets/bachelorette 21_1755202339801.png";
-import bip9Img from "@assets/BIP SEASON 7_1755202339799.png";
-import listenToYourHeartImg from "@assets/listen to your heart_1755202339800.jpg";
-import myMomYourDadImg from "@assets/my mom your dad_1755202339802.jpg";
-import kingsOfBbqAltImg from "@assets/kings of bbq_ALT_1755202461088.jpg";
-import instantDreamHomeImg from "@assets/instant dream home_1755202461087.jpg";
-import candifiedImg from "@assets/candified_1755202461088.jpg";
-import jayLenoGarageImg from "@assets/jay leno_s garage_1755202461089.webp";
-import swampPeopleImg from "@assets/swamp people_1755202533309.jpg";
-import swampMysteriesImg from "@assets/swamp people_1755202533309.jpg"; // Using same as swamp people for now
-import serpentInvasionImg from "@assets/serpent invasion_1755202533309.jpg";
-import axMenImg from "@assets/ax men_1755202533308.jpg";
-import bigFishTexasImg from "@assets/big fish texas_1755202533308.jpg";
-import theBooniesImg from "@assets/the boonies_1755202533308.jpg";
-import billionDollarWreckImg from "@assets/billion dollar wreck_1755202533309.jpg";
-import sonsOfWinterImg from "@assets/sons of winter_1755202533308.jpg";
-import appalachianOutlawsImg from "@assets/appalachian outlaws_1755202533308.jpg";
-import mississippiMenImg from "@assets/mississippi men_1755202533309.jpg";
-import beringSeaGoldImg from "@assets/bering sea gold_1755202533308.jpg";
-import theLittleCoupleImg from "@assets/the little couple_1755202533307.jpg";
-import ghostHuntersImg from "@assets/ghost hunters_1755202221931.jpg";
-import myStrangeAddictionImg from "@assets/my strange addiction_1755202221931.jpg";
-import chicagoTonightImg from "@assets/chicago tonight_1755202221932.jpg";
-import clashRoyaleLeagueImg from "@assets/clash-royale-league_1755202221932.png";
+// Import all show images with new square assets
+import bachelor29Img from "@assets/Bachelor_1757085138162.png";
+import bachelorette21Img from "@assets/Bachelorette_1757085138159.png";
+import bip9Img from "@assets/BIP SEASON 7_1755202339799.png"; // No new image provided yet
+import listenToYourHeartImg from "@assets/Listen To Your Heart_1757085138162.png";
+import myMomYourDadImg from "@assets/MyMomYourDad_1757085138162.png";
+import kingsOfBbqAltImg from "@assets/kings of bbq_ALT_1755202461088.jpg"; // No new image provided yet
+import instantDreamHomeImg from "@assets/Instant Dream Home_1757085138161.png";
+import candifiedImg from "@assets/Candified_1757085138162.png";
+import jayLenoGarageImg from "@assets/Jay Leno_s Garage_1757085138160.png";
+import swampPeopleImg from "@assets/Swamp People_1757085138161.png";
+import swampMysteriesImg from "@assets/Swamp Mysteries_1757085138160.png";
+import serpentInvasionImg from "@assets/Serpent Invasion_1757085138159.png";
+import axMenImg from "@assets/Ax Men_1757085138162.png";
+import bigFishTexasImg from "@assets/Big Fish Texas_1757085138159.png";
+import theBooniesImg from "@assets/the boonies_1755202533308.jpg"; // No new image provided yet
+import billionDollarWreckImg from "@assets/billion dollar wreck_1755202533309.jpg"; // No new image provided yet
+import sonsOfWinterImg from "@assets/Sons of Winter_1757085138161.png";
+import appalachianOutlawsImg from "@assets/appalachian outlaws_1755202533308.jpg"; // No new image provided yet
+import mississippiMenImg from "@assets/Mississippi Men_1757085138162.png";
+import beringSeaGoldImg from "@assets/Bering Sea Gold_1757085138161.png";
+import theLittleCoupleImg from "@assets/The Little Couple_1757085138160.png";
+import ghostHuntersImg from "@assets/Ghost Hunters_1757085138160.png";
+import americanGreedImg from "@assets/American Greed_1757085138160.png";
+import chicagoTonightImg from "@assets/Chicago Tonight_1757085138162.png";
+import clashRoyaleLeagueImg from "@assets/Clash Royale League_1757085138161.png";
 
 // Map thumbnail names to imported images
 const imageMap: Record<string, string> = {
@@ -55,18 +55,13 @@ const imageMap: Record<string, string> = {
   "Bering Sea Gold": beringSeaGoldImg,
   "The Little Couple": theLittleCoupleImg,
   "Ghost hunters": ghostHuntersImg,
-  "My Strange Addiction": myStrangeAddictionImg,
+  "My Strange Addiction": americanGreedImg, // Updated to use American Greed image
   "Chicago tonight": chicagoTonightImg,
   "clash-royale-league": clashRoyaleLeagueImg,
 };
 
-// Custom image positioning for specific shows
-const imagePositioning: Record<string, string> = {
-  "The Little Couple": "left center", // Left edge of image aligns with left edge of tile
-  "Ghost hunters": "center top", // Top edge of image aligns with top edge of tile
-  "Ax men": "center top", // Top edge of image aligns with top edge of tile
-  "My mom your dad": "center top", // Top edge of image aligns with top edge of tile
-};
+// Custom image positioning for specific shows (cleared since new images are square and should be centered)
+const imagePositioning: Record<string, string> = {};
 
 interface PortfolioItemProps {
   show: Show;
