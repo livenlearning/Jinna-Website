@@ -7,10 +7,10 @@ import VideoModal from "./video-modal";
 // Import all show images with new square assets
 import bachelor29Img from "@assets/Bachelor_1757085138162.png";
 import bachelorette21Img from "@assets/Bachelorette_1757085138159.png";
-import bip9Img from "@assets/BIP SEASON 7_1755202339799.png"; // No new image provided yet
+import bip9Img from "@assets/Bachelor in Paradise_1757085468488.png";
 import listenToYourHeartImg from "@assets/Listen To Your Heart_1757085138162.png";
 import myMomYourDadImg from "@assets/MyMomYourDad_1757085138162.png";
-import kingsOfBbqAltImg from "@assets/kings of bbq_ALT_1755202461088.jpg"; // No new image provided yet
+import kingsOfBbqAltImg from "@assets/Kings of BBQ_1757085468491.png";
 import instantDreamHomeImg from "@assets/Instant Dream Home_1757085138161.png";
 import candifiedImg from "@assets/Candified_1757085138162.png";
 import jayLenoGarageImg from "@assets/Jay Leno_s Garage_1757085138160.png";
@@ -19,15 +19,16 @@ import swampMysteriesImg from "@assets/Swamp Mysteries_1757085138160.png";
 import serpentInvasionImg from "@assets/Serpent Invasion_1757085138159.png";
 import axMenImg from "@assets/Ax Men_1757085138162.png";
 import bigFishTexasImg from "@assets/Big Fish Texas_1757085138159.png";
-import theBooniesImg from "@assets/the boonies_1755202533308.jpg"; // No new image provided yet
-import billionDollarWreckImg from "@assets/billion dollar wreck_1755202533309.jpg"; // No new image provided yet
+import theBooniesImg from "@assets/The Boonies_1757085468490.png";
+import billionDollarWreckImg from "@assets/Billion Dollar Wreck_1757085468490.png";
 import sonsOfWinterImg from "@assets/Sons of Winter_1757085138161.png";
-import appalachianOutlawsImg from "@assets/appalachian outlaws_1755202533308.jpg"; // No new image provided yet
+import appalachianOutlawsImg from "@assets/Appalachian Outlaws_1757085468490.png";
 import mississippiMenImg from "@assets/Mississippi Men_1757085138162.png";
 import beringSeaGoldImg from "@assets/Bering Sea Gold_1757085138161.png";
 import theLittleCoupleImg from "@assets/The Little Couple_1757085138160.png";
 import ghostHuntersImg from "@assets/Ghost Hunters_1757085138160.png";
-import americanGreedImg from "@assets/American Greed_1757085138160.png";
+import myStrangeAddictionImg from "@assets/My Strange Addiction_1757085468490.png";
+import streetOutlawsImg from "@assets/Street Outlaws_1757085468490.png";
 import chicagoTonightImg from "@assets/Chicago Tonight_1757085138162.png";
 import clashRoyaleLeagueImg from "@assets/Clash Royale League_1757085138161.png";
 
@@ -55,7 +56,7 @@ const imageMap: Record<string, string> = {
   "Bering Sea Gold": beringSeaGoldImg,
   "The Little Couple": theLittleCoupleImg,
   "Ghost hunters": ghostHuntersImg,
-  "My Strange Addiction": americanGreedImg, // Updated to use American Greed image
+  "My Strange Addiction": myStrangeAddictionImg,
   "Chicago tonight": chicagoTonightImg,
   "clash-royale-league": clashRoyaleLeagueImg,
 };
