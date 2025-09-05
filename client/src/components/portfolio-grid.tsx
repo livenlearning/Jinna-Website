@@ -57,6 +57,7 @@ const imageMap: Record<string, string> = {
   "The Little Couple": theLittleCoupleImg,
   "Ghost hunters": ghostHuntersImg,
   "My Strange Addiction": myStrangeAddictionImg,
+  "Street outlaws": streetOutlawsImg,
   "Chicago tonight": chicagoTonightImg,
   "clash-royale-league": clashRoyaleLeagueImg,
 };
