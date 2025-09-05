@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Mail, Linkedin } from "lucide-react";
 import { type Profile } from "@shared/schema";
-import profileHeadshot from "@/assets/images/profile-headshot.jpg";
+import profileHeadshot from "@assets/jinna-profile-pic_1757097482113.png";
 
 export default function HeroSection() {
   const { data: profile, isLoading } = useQuery<Profile>({
