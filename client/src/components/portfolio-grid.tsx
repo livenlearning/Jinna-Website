@@ -140,7 +140,7 @@ export default function PortfolioGrid() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="animate-pulse">
-              <h2 className="text-4xl font-bold text-white mb-4">My Portfolio</h2>
+              <h2 className="text-4xl font-bold text-white mb-4">PORTFOLIO</h2>
               <div className="w-20 h-1 bg-media-red rounded mx-auto mb-12"></div>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
                 {[...Array(25)].map((_, i) => (
@@ -159,7 +159,7 @@ export default function PortfolioGrid() {
       <div className="py-24 min-h-screen" style={{ backgroundColor: '#29304A' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="text-4xl font-bold text-white mb-4">My Portfolio</h2>
+            <h2 className="text-4xl font-bold text-white mb-4">PORTFOLIO</h2>
             <div className="w-20 h-1 bg-media-red rounded mx-auto mb-12"></div>
             <p className="text-red-600">Error loading portfolio. Please try again later.</p>
           </div>
@@ -178,7 +178,7 @@ export default function PortfolioGrid() {
             transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold text-white mb-4">My Portfolio</h2>
+            <h2 className="text-4xl font-bold text-white mb-4">PORTFOLIO</h2>
             <div className="w-20 h-1 bg-media-red rounded mx-auto"></div>
           </motion.div>
           

@@ -48,7 +48,7 @@ export default function HeroSection() {
             <h1 className="text-4xl lg:text-6xl font-bold text-white leading-tight mb-2">
               JINNA YUN MOYER
             </h1>
-            <p className="text-xl text-white">PRODUCER</p>
+            <p className="text-3xl lg:text-4xl text-white">PRODUCER</p>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -74,7 +74,7 @@ export default function HeroSection() {
             JINNA YUN MOYER
           </motion.h1>
           <motion.p 
-            className="text-xl text-white"
+            className="text-3xl lg:text-4xl text-white"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -115,7 +115,7 @@ export default function HeroSection() {
                 
                 if (isHeaderSection) {
                   return (
-                    <div key={index} className="space-y-3">
+                    <div key={index} className="space-y-1.5">
                       <h3 className="text-lg font-bold text-white tracking-wide">
                         {lines[0]}
                       </h3>
@@ -128,6 +128,11 @@ export default function HeroSection() {
                                                    line.includes('." —') || line.includes('." -') ||
                                                    line.endsWith('"') || line.endsWith('"');
                         const isQuote = startsWithQuote && hasQuoteAttribution;
+                        
+                        // Check if this line ends with one of the target phrases that should get a pink line
+                        const shouldHavePinkLine = line.endsWith("That's what I do.") || 
+                                                 line.endsWith('it was meant to all along.') || 
+                                                 line.endsWith('not the people making it.');
                         
                         // Only apply red italics to Brené Brown quote
                         if (isQuote && line.includes('Brené Brown')) {
@@ -146,14 +151,19 @@ export default function HeroSection() {
                             </p>
                           );
                         }
+                        
+                        // Regular paragraph - check if it needs a pink line after it
                         return (
-                          <p key={lineIndex} className="text-base text-white">
-                            {line}
-                          </p>
+                          <div key={lineIndex}>
+                            <p className="text-base text-white">
+                              {line}
+                            </p>
+                            {shouldHavePinkLine && (
+                              <div className="w-3/4 h-0.5 bg-media-red mt-6"></div>
+                            )}
+                          </div>
                         );
                       })}
-                      {/* Add decorative line after each main section */}
-                      <div className="w-3/4 h-0.5 bg-media-red mt-6"></div>
                     </div>
                   );
                 }
