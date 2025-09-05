@@ -130,9 +130,9 @@ export default function HeroSection() {
                         const isQuote = startsWithQuote && hasQuoteAttribution;
                         
                         // Check if this line ends with one of the target phrases that should get a pink line
-                        const shouldHavePinkLine = line.endsWith("That's what I do.") || 
-                                                 line.endsWith('it was meant to all along.') || 
-                                                 line.endsWith('not the people making it.');
+                        const shouldHavePinkLine = line.includes("That's what I do.") || 
+                                                 line.includes('it was meant to all along.') || 
+                                                 line.includes('not the people making it.');
                         
                         // Only apply red italics to Brené Brown quote
                         if (isQuote && line.includes('Brené Brown')) {
