@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
-import NetworksSection from "@/components/networks-section";
 import PortfolioGrid from "@/components/portfolio-grid";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -34,7 +33,6 @@ export default function Home() {
               transition={{ duration: 0.3 }}
             >
               <HeroSection />
-              <NetworksSection />
             </motion.div>
           )}
 

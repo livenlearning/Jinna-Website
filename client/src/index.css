@@ -52,7 +52,7 @@
   --spacing: 0.25rem;
   
   /* Custom colors for media industry design */
-  --media-red: hsl(6, 78%, 57%);
+  --media-red: hsl(324, 78%, 58%); /* Changed to #E83BDB */
   --charcoal: hsl(0, 0%, 10%);
   --off-white: hsl(210, 17%, 98%);
   --medium-gray: hsl(208, 7%, 46%);

@@ -10,7 +10,7 @@ export default function HeroSection() {
 
   if (isLoading) {
     return (
-      <section className="bg-gradient-to-br from-off-white to-white">
+      <section style={{ backgroundColor: '#29304A' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             {/* Sticky name, title and image - only sticky on large screens */}
@@ -36,7 +36,7 @@ export default function HeroSection() {
 
   if (!profile) {
     return (
-      <section className="bg-gradient-to-br from-off-white to-white">
+      <section style={{ backgroundColor: '#29304A' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center py-24">
             <p className="text-lg text-medium-gray">Profile information is currently unavailable.</p>
@@ -47,7 +47,7 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="bg-gradient-to-br from-off-white to-white">
+    <section style={{ backgroundColor: '#29304A' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           {/* Sticky name, title and image - only sticky on large screens */}
@@ -122,6 +122,8 @@ export default function HeroSection() {
                           </p>
                         );
                       })}
+                      {/* Add decorative line after each main section */}
+                      <div className="w-3/4 h-0.5 bg-media-red mt-6"></div>
                     </div>
                   );
                 }
