@@ -113,6 +113,11 @@ export default function HeroSection() {
                 const lines = section.split('\n');
                 const isHeaderSection = lines[0] && lines[0].match(/^[A-Z\s&]+$/);
                 
+                // Check if this section should have a pink line after it
+                const shouldHavePinkLine = section.includes("That's what I do.") || 
+                                         section.includes('it was meant to all along.') || 
+                                         section.includes('not the people making it.');
+                
                 if (isHeaderSection) {
                   return (
                     <div key={index} className="space-y-1.5">
@@ -128,11 +133,6 @@ export default function HeroSection() {
                                                    line.includes('." —') || line.includes('." -') ||
                                                    line.endsWith('"') || line.endsWith('"');
                         const isQuote = startsWithQuote && hasQuoteAttribution;
-                        
-                        // Check if this line ends with one of the target phrases that should get a pink line
-                        const shouldHavePinkLine = line.includes("That's what I do.") || 
-                                                 line.includes('it was meant to all along.') || 
-                                                 line.includes('not the people making it.');
                         
                         // Only apply red italics to Brené Brown quote
                         if (isQuote && line.includes('Brené Brown')) {
@@ -152,18 +152,17 @@ export default function HeroSection() {
                           );
                         }
                         
-                        // Regular paragraph - check if it needs a pink line after it
+                        // Regular paragraph
                         return (
-                          <div key={lineIndex}>
-                            <p className="text-base text-white">
-                              {line}
-                            </p>
-                            {shouldHavePinkLine && (
-                              <div className="w-3/4 h-0.5 bg-media-red mt-6"></div>
-                            )}
-                          </div>
+                          <p key={lineIndex} className="text-base text-white">
+                            {line}
+                          </p>
                         );
                       })}
+                      {/* Add pink line after the entire section if it contains target phrases */}
+                      {shouldHavePinkLine && (
+                        <div className="w-3/4 h-0.5 bg-media-red mt-6"></div>
+                      )}
                     </div>
                   );
                 }
@@ -175,6 +174,10 @@ export default function HeroSection() {
                         {line}
                       </p>
                     ))}
+                    {/* Add pink line after the entire section if it contains target phrases */}
+                    {shouldHavePinkLine && (
+                      <div className="w-3/4 h-0.5 bg-media-red mt-6"></div>
+                    )}
                   </div>
                 );
               })}
